@@ -1,0 +1,92 @@
+# Builds the signed Android App Bundle (.aab) for Google Play.
+#
+# Run it by hand: Actions > "Play Store AAB" > Run workflow. The bundle is
+# in the run's Artifacts (gok-taslari-aab); upload it in the Play Console.
+#
+# Needs four repository secrets (Settings > Secrets and variables >
+# Actions), made from your upload keystore (see README, "Play'e yükleme"):
+#   ANDROID_KEYSTORE_BASE64   the .jks file, base64 encoded
+#   ANDROID_KEYSTORE_PASSWORD keystore password
+#   ANDROID_KEY_ALIAS         key alias (e.g. upload)
+#   ANDROID_KEY_PASSWORD      key password
+#
+# This build shows REAL ads (no ADMOB_TEST_ADS) and has real purchases.
+name: Play Store AAB
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+          cache: true
+
+      - name: Check signing secrets
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          missing=""
+          [ -n "$KS" ] || missing="$missing ANDROID_KEYSTORE_BASE64"
+          [ -n "$KS_PASS" ] || missing="$missing ANDROID_KEYSTORE_PASSWORD"
+          [ -n "$ALIAS" ] || missing="$missing ANDROID_KEY_ALIAS"
+          [ -n "$KEY_PASS" ] || missing="$missing ANDROID_KEY_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing"
+            exit 1
+          fi
+
+      - name: Write keystore and key.properties
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$KS" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/upload.jks"
+            echo "storePassword=$KS_PASS"
+            echo "keyAlias=$ALIAS"
+            echo "keyPassword=$KEY_PASS"
+          } > android/key.properties
+          # Fails early on a wrong password or alias.
+          keytool -list -keystore "$RUNNER_TEMP/upload.jks" \
+            -storepass "$KS_PASS" -alias "$ALIAS" > /dev/null
+
+      - name: Test
+        run: |
+          flutter pub get
+          flutter test
+
+      # Every upload to Play needs a higher version code: the run number
+      # (offset so it stays above earlier test builds).
+      - name: Build app bundle
+        run: |
+          flutter build appbundle --release \
+            --build-number=$((100 + ${{ github.run_number }}))
+
+      - name: Remove signing files
+        if: always()
+        run: rm -f android/key.properties "$RUNNER_TEMP/upload.jks"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: gok-taslari-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          retention-days: 30
