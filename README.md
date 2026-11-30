@@ -244,6 +244,19 @@ fiyatlar orada belirlenir:
 - Satın almalar yalnızca Play'den yüklenen sürümde çalışır; GitHub'daki test APK'sında Mağaza
   "kullanılamıyor" der.
 
+## Play'e yükleme (imzalı .aab)
+
+1. **Yükleme anahtarı** (bir kez, kendi bilgisayarında; dosyayı ve şifreleri sakla, asla paylaşma):
+   `keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`
+2. GitHub → Settings → Secrets and variables → Actions → **New repository secret** ile dört gizli
+   değer: `ANDROID_KEYSTORE_BASE64` (jks dosyasının base64 hali), `ANDROID_KEYSTORE_PASSWORD`,
+   `ANDROID_KEY_ALIAS` (`upload`), `ANDROID_KEY_PASSWORD`.
+3. Actions → **Play Store AAB** → Run workflow. Çıkan `gok-taslari-aab` içindeki `app-release.aab`
+   Play Console'a yüklenir. Bu derleme **gerçek reklam** gösterir; sürüm kodu her çalıştırmada artar
+   (100 + çalıştırma numarası), sürüm adı `pubspec.yaml`'daki `version`'dan gelir.
+4. Play Console'da **Play Uygulama İmzalama** açık kalsın: Google asıl imza anahtarını saklar, bu
+   dosya yalnızca yükleme anahtarıdır (kaybolursa Play desteğinden sıfırlatılabilir).
+
 ## Kural kararları (spec'te belirsiz olanlar)
 
 - **Alaca Seri** tam 4 taştır: "hepsi farklı renk" + 4 renk ⇒ en fazla 4.
