@@ -198,6 +198,21 @@ Sürüm `pubspec.yaml` içindeki `version: 0.1.0+1` satırından gelir (`+1` = v
 - İki değer de boşken sıralama kapalıdır ("Çevrimiçi sıralama bu sürümde kapalı").
 - Tarayıcı sürümü (claude.ai sayfası) sayfanın paylaşılan veritabanını kullanır.
 
+## Reklamlar (AdMob)
+
+- Android/iOS'ta **her boss yenildikten sonra**, Bozdurma'da "Topla"ya basınca tam ekran geçiş
+  reklamı gösterilir (tur sırasında asla). Hazır reklam yoksa ya da internet yoksa oyun beklemeden
+  devam eder; reklam sırasında müzik durur.
+- İlk açılışta, yasanın gerektirdiği yerlerde (AB, Birleşik Krallık…) Google'ın izin formu (UMP)
+  çıkar; bu bölgelerde Ayarlar'da **Reklam gizlilik seçenekleri** de görünür.
+- Kimlikler: uygulama `ca-app-pub-7273709401055080~2304804446` (AndroidManifest), geçiş reklamı
+  birimi `boss_sonrasi` = `ca-app-pub-7273709401055080/3969560705` (`lib/data/ads_config.dart`).
+- GitHub Actions'ın ürettiği test APK'sı `--dart-define=ADMOB_TEST_ADS=true` ile derlenir ve
+  Google'ın "Test Ad" reklamlarını gösterir; mağaza derlemesi (bayraksız) gerçek reklam gösterir.
+  Kendi uygulamanın gerçek reklamlarına tıklama: AdMob bunu geçersiz tıklama sayar.
+- iOS için henüz gerçek reklam birimi yok; iOS'ta yalnızca test reklamı ve test uygulama kimliği var.
+- Web ve masaüstü sürümlerinde reklam yoktur (`NoMonetizationService`).
+
 ## Kural kararları (spec'te belirsiz olanlar)
 
 - **Alaca Seri** tam 4 taştır: "hepsi farklı renk" + 4 renk ⇒ en fazla 4.
