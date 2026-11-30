@@ -40,8 +40,18 @@ final RunCatalog defaultCatalog = RunCatalog(
   vouchers: allVouchers,
 );
 
-RunState newRun(String seedCode) => RunState(
+/// "Kara Gök" rules derived from [base]: higher targets, less money.
+RunRules hardRulesFrom(RunRules base) => base.copyWith(
+  targetFor: (floor, round) =>
+      (base.targetFor(floor, round) * Balance.hardTargetFactor).round(),
+  startingMoney: Balance.hardStartingMoney,
+);
+
+final RunRules hardRunRules = hardRulesFrom(defaultRunRules);
+
+RunState newRun(String seedCode, {bool hard = false}) => RunState(
   seedCode: seedCode,
-  rules: defaultRunRules,
+  rules: hard ? hardRunRules : defaultRunRules,
   catalog: defaultCatalog,
+  hard: hard,
 );

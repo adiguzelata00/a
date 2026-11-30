@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'l10n/app_localizations.dart';
 import 'services/audio_service.dart';
 import 'services/settings_service.dart';
+import 'ui/game/cosmetics_providers.dart';
 import 'ui/game/game_root.dart';
 import 'ui/theme/app_theme.dart';
 import 'ui/widgets/tile_view.dart';
@@ -22,6 +23,7 @@ class TengriApp extends ConsumerWidget {
     ref.watch(audioSettingsBinding);
     final language = ref.watch(settingsProvider.select((s) => s.languageCode));
     final colorBlind = ref.watch(settingsProvider.select((s) => s.colorBlind));
+    final tileSkin = ref.watch(activeTileSkinProvider);
 
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
@@ -39,7 +41,7 @@ class TengriApp extends ConsumerWidget {
       // accessibility fonts can not push the table layout apart.
       builder: (context, child) => MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.15,
-        child: TileStyle(colorBlind: colorBlind, child: child!),
+        child: TileStyle(colorBlind: colorBlind, skin: tileSkin, child: child!),
       ),
       home: const GameRoot(),
     );

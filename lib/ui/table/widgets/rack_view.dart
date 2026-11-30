@@ -4,10 +4,10 @@ import 'package:tengri_taslari/core/core.dart';
 
 import '../../art/tile_painter.dart';
 import '../../l10n_ext.dart';
-import '../../theme/palette.dart';
 import '../../widgets/effects.dart';
 import '../../widgets/tile_view.dart';
 import '../event_labels.dart';
+import '../../game/cosmetics_providers.dart';
 import '../../game/game_controller.dart';
 
 /// Wooden rack ("istaka"). Tap = select, drag = reorder.
@@ -22,6 +22,7 @@ class RackView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final rackSkin = ref.watch(activeRackSkinProvider);
     final state = ref.watch(gameControllerProvider);
     final controller = ref.read(gameControllerProvider.notifier);
     final tiles = state.visibleRack;
@@ -102,15 +103,13 @@ class RackView extends ConsumerWidget {
           margin: const EdgeInsets.symmetric(horizontal: 6),
           padding: const EdgeInsets.fromLTRB(8, 18, 8, 12),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Palette.woodLight, Palette.woodDark],
+              colors: [rackSkin.light, rackSkin.dark],
             ),
             borderRadius: BorderRadius.circular(10),
-            border: const Border(
-              bottom: BorderSide(color: Palette.woodEdge, width: 6),
-            ),
+            border: Border(bottom: BorderSide(color: rackSkin.edge, width: 6)),
             boxShadow: const [
               BoxShadow(
                 color: Colors.black54,

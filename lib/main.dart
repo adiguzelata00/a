@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app.dart';
 import 'services/monetization_service.dart';
 import 'services/storage.dart';
+import 'services/store/store_service.dart';
 import 'ui/game/game_controller.dart';
 
 Future<void> main() async {
@@ -33,7 +34,9 @@ Future<void> main() async {
 
   // Ads (Android/iOS): consent form where required, then the SDK. After the
   // first frame so the form has a screen to show on; play never waits.
-  WidgetsBinding.instance.addPostFrameCallback(
-    (_) => container.read(monetizationServiceProvider).initialize(),
-  );
+  // Purchases: prices and earlier purchases from the store.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    container.read(monetizationServiceProvider).initialize();
+    container.read(storeProvider.notifier).initialize();
+  });
 }

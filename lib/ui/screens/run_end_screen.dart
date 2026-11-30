@@ -68,7 +68,11 @@ class RunEndScreen extends ConsumerWidget {
                       count: 70,
                       spread: 220,
                       child: Text(
-                        won ? l10n.runWonTitle : l10n.runLostTitle,
+                        won
+                            ? (run.hard
+                                  ? l10n.runWonHardTitle
+                                  : l10n.runWonTitle)
+                            : l10n.runLostTitle,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 28,
@@ -77,6 +81,17 @@ class RunEndScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
+                    if (run.hard) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.hardBadge,
+                        key: const Key('run-end-hard'),
+                        style: const TextStyle(
+                          color: Palette.gold,
+                          letterSpacing: 1,
+                        ),
+                      ),
+                    ],
                     if (run.isDaily) ...[
                       const SizedBox(height: 4),
                       Text(

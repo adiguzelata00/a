@@ -23,12 +23,17 @@ class RunHeader extends ConsumerWidget {
           world: s.run!.world,
           endless: s.run!.endless,
           daily: s.run!.isDaily,
+          hard: s.run!.hard,
           money: s.run!.money,
         ),
       ),
     );
     final world = s.endless ? l10n.endlessLabel : l10n.worldName(s.world);
-    final worldText = s.daily ? '${l10n.dailyTag} · $world' : world;
+    final worldText = s.daily
+        ? '${l10n.dailyTag} · $world'
+        : s.hard
+        ? '${l10n.hardBadge} · $world'
+        : world;
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 4, 16, 4),
       child: Row(

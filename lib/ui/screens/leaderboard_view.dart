@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tengri_taslari/data/name_filter.dart';
 import 'package:tengri_taslari/services/leaderboard/leaderboard_service.dart';
 import 'package:tengri_taslari/services/settings_service.dart';
 
@@ -123,7 +124,9 @@ class _Row extends StatelessWidget {
     };
     final name = entry.isMe
         ? l10n.leaderboardYou
-        : (entry.name.isEmpty ? l10n.leaderboardSomeone : entry.name);
+        : (entry.name.isEmpty || NameFilter.isOffensive(entry.name)
+              ? l10n.leaderboardSomeone
+              : entry.name);
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),

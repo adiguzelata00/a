@@ -14,6 +14,8 @@ class Settings {
     this.gameSpeed = 1,
     this.colorBlind = false,
     this.playerName = '',
+    this.tileSkin = 'classic',
+    this.rackSkin = 'walnut',
   });
 
   final bool sound;
@@ -32,6 +34,11 @@ class Settings {
   /// Name shown on the online daily leaderboard ('' = anonymous).
   final String playerName;
 
+  /// Chosen skins (`lib/data/cosmetics.dart`); locked ones fall back to
+  /// the free skin when drawn.
+  final String tileSkin;
+  final String rackSkin;
+
   static const speeds = [1, 2, 4];
   static const languages = ['tr', 'en'];
 
@@ -43,6 +50,8 @@ class Settings {
     int? gameSpeed,
     bool? colorBlind,
     String? playerName,
+    String? tileSkin,
+    String? rackSkin,
   }) => Settings(
     sound: sound ?? this.sound,
     music: music ?? this.music,
@@ -51,6 +60,8 @@ class Settings {
     gameSpeed: gameSpeed ?? this.gameSpeed,
     colorBlind: colorBlind ?? this.colorBlind,
     playerName: playerName ?? this.playerName,
+    tileSkin: tileSkin ?? this.tileSkin,
+    rackSkin: rackSkin ?? this.rackSkin,
   );
 
   Map<String, Object> toJson() => {
@@ -61,6 +72,8 @@ class Settings {
     'speed': gameSpeed,
     'colorBlind': colorBlind,
     'name': playerName,
+    'tileSkin': tileSkin,
+    'rackSkin': rackSkin,
   };
 
   factory Settings.fromJson(Map<String, dynamic> j) {
@@ -75,6 +88,8 @@ class Settings {
       gameSpeed: speeds.contains(speed) ? speed! : d.gameSpeed,
       colorBlind: j['colorBlind'] as bool? ?? d.colorBlind,
       playerName: j['name'] as String? ?? d.playerName,
+      tileSkin: j['tileSkin'] as String? ?? d.tileSkin,
+      rackSkin: j['rackSkin'] as String? ?? d.rackSkin,
     );
   }
 }

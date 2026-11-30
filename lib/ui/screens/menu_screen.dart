@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:tengri_taslari/core/core.dart';
+import 'package:tengri_taslari/data/store_products.dart';
+import 'package:tengri_taslari/services/store/store_service.dart';
 
 import '../game/game_controller.dart';
 import '../game/profile_controller.dart';
@@ -14,6 +16,7 @@ import 'collection_screen.dart';
 import 'daily_screen.dart';
 import 'how_to_play_screen.dart';
 import 'settings_screen.dart';
+import 'store_screen.dart';
 
 /// Main menu: slowly turning starry sky and a Göktürk-style motif ring.
 class MenuScreen extends ConsumerWidget {
@@ -46,7 +49,11 @@ class MenuScreen extends ConsumerWidget {
       DailyStatus.done => l10n.dailyMenuDone(todayResult?.floor ?? 1),
     };
 
-    Future<void> startNew() async {
+    final hardUnlocked = ref.watch(
+      perksProvider.select((p) => p.contains(Perk.hardMode)),
+    );
+
+    Future<void> startNew({bool hard = false}) async {
       if (hasRun) {
         final ok = await showDialog<bool>(
           context: context,
@@ -69,7 +76,7 @@ class MenuScreen extends ConsumerWidget {
         );
         if (ok != true) return;
       }
-      controller.newRun();
+      controller.newRun(hard: hard);
     }
 
     return Scaffold(
@@ -129,6 +136,15 @@ class MenuScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 12),
                     _MenuButton(
+                      key: const Key('menu-hard'),
+                      label: l10n.menuHardMode,
+                      icon: hardUnlocked ? null : Icons.lock_outline,
+                      onPressed: () => hardUnlocked
+                          ? startNew(hard: true)
+                          : Navigator.of(context).push(StoreScreen.route()),
+                    ),
+                    const SizedBox(height: 12),
+                    _MenuButton(
                       key: const Key('menu-daily'),
                       label: l10n.menuDaily,
                       onPressed: () =>
@@ -159,6 +175,14 @@ class MenuScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 12),
                     _MenuButton(
+                      key: const Key('menu-store'),
+                      label: l10n.menuStore,
+                      icon: Icons.storefront_outlined,
+                      onPressed: () =>
+                          Navigator.of(context).push(StoreScreen.route()),
+                    ),
+                    const SizedBox(height: 12),
+                    _MenuButton(
                       key: const Key('menu-settings'),
                       label: l10n.menuSettings,
                       onPressed: () => Navigator.of(context).push(
@@ -184,11 +208,13 @@ class _MenuButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.primary = false,
+    this.icon,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final bool primary;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -214,7 +240,16 @@ class _MenuButton extends StatelessWidget {
         ),
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          child: Text(label, maxLines: 1),
+          child: icon == null
+              ? Text(label, maxLines: 1)
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon, size: 20),
+                    const SizedBox(width: 8),
+                    Text(label, maxLines: 1),
+                  ],
+                ),
         ),
       ),
     );

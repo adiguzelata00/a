@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:tengri_taslari/core/core.dart';
+import 'package:tengri_taslari/data/name_filter.dart';
 
 import '../storage.dart';
 import 'leaderboard_service.dart';
@@ -126,6 +127,12 @@ class FirebaseLeaderboardService implements LeaderboardService {
     return n.length <= maxNameLength ? n : n.substring(0, maxNameLength);
   }
 
+  /// Name as sent / shown: cleaned, and empty (anonymous) if offensive.
+  static String publicName(String name) {
+    final n = cleanName(name);
+    return NameFilter.isOffensive(n) ? '' : n;
+  }
+
   @override
   Future<bool> submit(String date, DailyResult result) async {
     try {
@@ -135,7 +142,7 @@ class FirebaseLeaderboardService implements LeaderboardService {
         headers: _authHeaders,
         body: jsonEncode({
           'fields': {
-            'name': {'stringValue': cleanName(playerName())},
+            'name': {'stringValue': publicName(playerName())},
             'floor': {'integerValue': '${result.floor}'},
             'score': {'integerValue': '${result.score}'},
             'won': {'booleanValue': result.won},
@@ -187,7 +194,8 @@ class FirebaseLeaderboardService implements LeaderboardService {
     bool boolField(String k) => (f[k] as Map?)?['booleanValue'] == true;
     final display = (f['name'] as Map?)?['stringValue'];
     return LeaderboardEntry(
-      name: display is String ? cleanName(display) : '',
+      // Also filtered here: other clients may send anything.
+      name: display is String ? publicName(display) : '',
       isMe: name.split('/').last == _uid,
       floor: intField('floor'),
       score: intField('score'),

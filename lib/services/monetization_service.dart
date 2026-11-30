@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'ads/monetization_none.dart'
     if (dart.library.io) 'ads/admob_monetization.dart';
 
-/// Ads and in-app purchases.
+/// Ads (purchases: `store/store_service.dart`).
 ///
 /// Android/iOS builds use AdMob (`ads/admob_monetization.dart`); the web
 /// build and tests have none ([NoMonetizationService]).
@@ -29,12 +29,6 @@ abstract class MonetizationService {
   /// Optional rewarded ad (e.g. an extra reroll). Returns true if the
   /// reward was earned.
   Future<bool> showRewardedAd(String placement);
-
-  /// Starts a purchase of [productId]. Returns true when completed.
-  Future<bool> purchase(String productId);
-
-  /// Restores earlier purchases.
-  Future<void> restorePurchases();
 }
 
 /// No ads, no purchases (web, desktop, tests).
@@ -58,12 +52,6 @@ class NoMonetizationService implements MonetizationService {
 
   @override
   Future<bool> showRewardedAd(String placement) async => false;
-
-  @override
-  Future<bool> purchase(String productId) async => false;
-
-  @override
-  Future<void> restorePurchases() async {}
 }
 
 final monetizationServiceProvider = Provider<MonetizationService>(

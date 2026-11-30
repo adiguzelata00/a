@@ -30,8 +30,9 @@ class ProfileController extends Notifier<Profile> {
     _commit();
   }
 
-  void runWon() {
+  void runWon({bool hard = false}) {
     state.runsWon++;
+    if (hard) state.hardWins++;
     _commit();
   }
 }

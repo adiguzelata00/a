@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:tengri_taslari/core/core.dart';
 
+import 'package:tengri_taslari/data/cosmetics.dart';
+
 import '../art/tile_painter.dart';
+import '../theme/palette.dart';
 
 /// A single okey tile, painted with [TilePainter].
 class TileView extends StatelessWidget {
@@ -27,6 +30,7 @@ class TileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final o = okey;
+    final skin = TileStyle.skinOf(context);
     return RepaintBoundary(
       child: CustomPaint(
         size: Size(width, height),
@@ -39,6 +43,8 @@ class TileView extends StatelessWidget {
             highlight: highlight,
             dimmed: dimmed,
             colorBlind: TileStyle.colorBlindOf(context),
+            faceColor: skin?.face ?? Palette.cream,
+            edgeColor: skin?.edge ?? Palette.creamEdge,
           ),
         ),
       ),
@@ -48,14 +54,26 @@ class TileView extends StatelessWidget {
 
 /// Provides tile drawing options (color-blind mode) to every [TileView].
 class TileStyle extends InheritedWidget {
-  const TileStyle({super.key, required this.colorBlind, required super.child});
+  const TileStyle({
+    super.key,
+    required this.colorBlind,
+    this.skin,
+    required super.child,
+  });
 
   final bool colorBlind;
+
+  /// Tile skin (null = classic cream).
+  final TileSkin? skin;
 
   static bool colorBlindOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<TileStyle>()?.colorBlind ??
       false;
 
+  static TileSkin? skinOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<TileStyle>()?.skin;
+
   @override
-  bool updateShouldNotify(TileStyle old) => old.colorBlind != colorBlind;
+  bool updateShouldNotify(TileStyle old) =>
+      old.colorBlind != colorBlind || old.skin != skin;
 }

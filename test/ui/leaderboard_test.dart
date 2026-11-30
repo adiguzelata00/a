@@ -187,7 +187,11 @@ void main() {
     final h = Harness(seed: null);
     await pumpApp(tester, h);
     await tap(tester, 'menu-settings');
-    await tester.ensureVisible(find.byKey(const Key('setting-name')));
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('setting-name')),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.enterText(
       find.byKey(const Key('setting-name')),
       '  Tomris   Hatun ',

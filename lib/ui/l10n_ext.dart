@@ -22,6 +22,19 @@ extension GameTexts on AppLocalizations {
     HandType.skyMeld => handSkyMeld,
   };
 
+  /// Name of a tile or rack skin (`lib/data/cosmetics.dart`).
+  String skinName(String id) => switch (id) {
+    'classic' => skin_classic,
+    'ivory' => skin_ivory,
+    'jade' => skin_jade,
+    'meteor' => skin_meteor,
+    'walnut' => skin_walnut,
+    'crimson' => skin_crimson,
+    'night_sky' => skin_night_sky,
+    'silver' => skin_silver,
+    _ => id,
+  };
+
   /// Localized Kut name; falls back to the id for unknown Kuts.
   String kutName(String id) => _kutTexts(id)?.$1 ?? id;
 

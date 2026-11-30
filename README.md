@@ -93,7 +93,7 @@ Konsol komutları: `p 0 3 5` oyna, `d 1 2` değiştir, `v 0 3 5` önizleme, `m 7
 
 Akış: **Ana Menü → Tur Seçimi → Masa → Tur Sonucu → Pazar → Tur Seçimi … → Koşu Sonu**.
 
-- `RunState` (saf Dart) tüm koşuyu yönetir: 8 Kat × (Küçük, Büyük, Boss), Akçe, Kut'lar, eşyalar,
+- `RunState` (saf Dart) tüm koşuyu yönetir: 12 Kat × (Küçük, Büyük, Boss), Akçe, Kut'lar, eşyalar,
   Kuponlar, istatistikler. Her rastgele karar seed'in o yere özel bir dalından gelir
   (`boss-f3`, `shop-f2-r1` ...), yani aynı seed + aynı hamleler = aynı koşu.
 - **Tur Seçimi:** Küçük/Büyük atlanabilir; her birinin önceden belli bir etiketi var
@@ -121,11 +121,12 @@ bir testle denetlenir.
 
 | | Değer |
 |---|---|
-| Hedefler (Küçük; Büyük ×1.5, Boss ×2) | 250 · 450 · 800 · 1400 · 2500 · 4300 · 7200 · 12000 |
-| Kat büyümesi | 1.67–1.8× |
-| Bot kazanma oranı | ~%10 |
-| 1. Kat'ta biten koşu | ~%11 |
-| Ortalama bitiş katı | ~5.6 |
+| Kat sayısı | 12 (her dünyada 4: Yeraltı, Orta Dünya, Gök) |
+| Hedefler (Küçük; Büyük ×1.5, Boss ×2) | 300 · 440 · 650 · 970 · 1430 · 2120 · 3140 · 4650 · 6880 · 10180 · 15070 · 22300 |
+| Kat büyümesi | ~1.48× |
+| Bot kazanma oranı | ~%10 (8 katlı eski sürümde ~%13) |
+| Ortalama bitiş katı | ~7.5 / 12 |
+| Kara Gök (hedefler ×1.3, 2 Akçe) | bot ~%3 |
 
 Bot bilinçli olarak sıradan bir oyuncudur (Tılsım planlamaz, Kut sırası düşünmez); gerçek oyuncunun
 daha yükseğe çıkması beklenir. Tepegöz ve Erlik Han 2. Kat'tan itibaren gelir (Kut'suz ilk kat için
@@ -212,6 +213,36 @@ Sürüm `pubspec.yaml` içindeki `version: 0.1.0+1` satırından gelir (`+1` = v
   Kendi uygulamanın gerçek reklamlarına tıklama: AdMob bunu geçersiz tıklama sayar.
 - iOS için henüz gerçek reklam birimi yok; iOS'ta yalnızca test reklamı ve test uygulama kimliği var.
 - Web ve masaüstü sürümlerinde reklam yoktur (`NoMonetizationService`).
+
+## Oyuncu adı filtresi
+
+Günlük sıralamadaki adlar `lib/data/name_filter.dart` ile denetlenir (Türkçe + İngilizce küfür ve
+hakaretler). Ad önce normalize edilir: Türkçe harfler, `S1KT1R` gibi rakam/simge hileleri, araya
+konan noktalar ve tekrar eden harfler yakalanır. Uzun kökler adın her yerinde, kısa kelimeler (ör.
+"am", "sik") yalnızca tek kelime olarak yasaktır, böylece "Kamil", "Canan", "Nazım", "Işık" gibi
+adlar engellenmez. Uygunsuz ad Ayarlar'da kaydedilmez (oyuncu "Bir oyuncu" görünür); sunucuya
+gönderilirken ve başkalarının adları gösterilirken de ayrıca süzülür.
+
+## Mağaza (uygulama içi satın almalar)
+
+Tek seferlik ürünler (Google Play Faturalandırma, `in_app_purchase`). Play Console'da
+**Para kazanma → Ürünler → Uygulama içi ürünler** altında bu kimliklerle oluşturulmalı;
+fiyatlar orada belirlenir:
+
+| Ürün kimliği | Ad | Açtıkları |
+|---|---|---|
+| `remove_ads` | Reklamsız | Boss sonrası reklam yok + hediye: Kızıl Kayın ıstaka |
+| `cosmetics_pack` | Görünüm Paketi | Taşlar: Fildişi, Yeşim, Göktaşı · Istaka: Gece Göğü, Gümüş |
+| `hard_mode` | Kara Gök | Zor mod: hedefler ×1,3, başlangıç 2 Akçe (bot: ~%10 → ~%3 zafer) |
+| `full_version` | Tam Sürüm | Hepsi |
+
+- Ürünler `lib/data/store_products.dart`, görünümler `lib/data/cosmetics.dart`, Kara Gök sayıları
+  `lib/data/balance.dart` içinde. Görünümler oyunu etkilemez; günlük meydan okuma Kara Gök'ten
+  etkilenmez, böylece sıralama herkes için eşit kalır.
+- Satın almalar cihazda saklanır (`purchases_v1`, çevrimdışı da çalışır) ve açılışta mağazadan geri
+  yüklenir; "Satın alımları geri yükle" düğmesi de vardır. Doğrulama cihazdadır (sunucu yok).
+- Satın almalar yalnızca Play'den yüklenen sürümde çalışır; GitHub'daki test APK'sında Mağaza
+  "kullanılamıyor" der.
 
 ## Kural kararları (spec'te belirsiz olanlar)
 

@@ -29,18 +29,19 @@ void main() {
   });
 
   test(
-    'targets: floor 1 = 250/375/500, increasing within and across floors',
+    'targets: floor 1 = 300/450/600, increasing within and across floors',
     () {
-      expect(Balance.targetFor(1, 0), 250);
-      expect(Balance.targetFor(1, 1), 375);
-      expect(Balance.targetFor(1, 2), 500);
-      for (var f = 1; f <= 10; f++) {
+      expect(Balance.targetFor(1, 0), 300);
+      expect(Balance.targetFor(1, 1), 450);
+      expect(Balance.targetFor(1, 2), 600);
+      for (var f = 1; f <= Balance.floorCount + 2; f++) {
         expect(Balance.targetFor(f, 1), greaterThan(Balance.targetFor(f, 0)));
         expect(Balance.targetFor(f, 2), greaterThan(Balance.targetFor(f, 1)));
         if (f > 1) {
-          // Same slot on the next floor grows ~1.6-1.9×.
+          // Same slot on the next floor grows ~1.45-1.5× (more in the
+          // endless floors after the last one).
           final growth = Balance.targetFor(f, 0) / Balance.targetFor(f - 1, 0);
-          expect(growth, inInclusiveRange(1.6, 1.95));
+          expect(growth, inInclusiveRange(1.4, 2.0));
         }
       }
     },

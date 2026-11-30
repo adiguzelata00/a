@@ -3,12 +3,18 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tengri_taslari/core/core.dart';
 import 'package:tengri_taslari/services/leaderboard/firebase_leaderboard.dart';
+import 'package:tengri_taslari/data/cosmetics.dart';
+import 'package:tengri_taslari/data/name_filter.dart';
+import 'package:tengri_taslari/data/store_products.dart';
 import 'package:tengri_taslari/services/monetization_service.dart';
+import 'package:tengri_taslari/services/store/store_service.dart';
 import 'package:tengri_taslari/services/settings_service.dart';
 
+import '../game/cosmetics_providers.dart';
 import '../l10n_ext.dart';
 import '../theme/palette.dart';
 import '../widgets/tile_view.dart';
+import 'store_screen.dart';
 
 /// "Ayarlar": sound, music, vibration, language, game speed, color-blind,
 /// leaderboard name.
@@ -118,6 +124,8 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const Divider(),
+          const _Appearance(),
+          const Divider(),
           _Choice(
             title: l10n.settingPlayerName,
             subtitle: l10n.settingPlayerNameDesc,
@@ -132,6 +140,132 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const _PrivacyOptions(),
           const SizedBox(height: 24),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Görünüm": tile and rack skins; locked ones open the store.
+class _Appearance extends ConsumerWidget {
+  const _Appearance();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final s = ref.watch(settingsProvider);
+    final c = ref.read(settingsProvider.notifier);
+    final perks = ref.watch(perksProvider);
+    final tile = ref.watch(activeTileSkinProvider);
+    final rack = ref.watch(activeRackSkinProvider);
+    bool unlocked(Perk? p) => p == null || perks.contains(p);
+    void openStore() => Navigator.of(context).push(StoreScreen.route());
+
+    Widget option({
+      required String id,
+      required bool selected,
+      required bool locked,
+      required Widget preview,
+      required VoidCallback onSelect,
+    }) => InkWell(
+      key: Key('skin-$id'),
+      borderRadius: BorderRadius.circular(10),
+      onTap: locked ? openStore : onSelect,
+      child: Container(
+        width: 84,
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: selected ? Palette.gold : Palette.goldDark,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Column(
+          children: [
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Opacity(opacity: locked ? 0.45 : 1, child: preview),
+                if (locked)
+                  const Icon(Icons.lock, color: Palette.gold, size: 22),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              l10n.skinName(id),
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              style: const TextStyle(fontSize: 12),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    return _Choice(
+      title: l10n.settingAppearance,
+      subtitle: l10n.skinLockedHint,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.settingTileSkin),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final skin in Cosmetics.tileSkins)
+                option(
+                  id: skin.id,
+                  selected: tile.id == skin.id,
+                  locked: !unlocked(skin.perk),
+                  onSelect: () =>
+                      c.update((s) => s.copyWith(tileSkin: skin.id)),
+                  preview: TileStyle(
+                    colorBlind: s.colorBlind,
+                    skin: skin,
+                    child: const TileView(
+                      tile: Tile(id: -20, color: TileColor.red, number: 7),
+                      okey: null,
+                      width: 34,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(l10n.settingRackSkin),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final skin in Cosmetics.rackSkins)
+                option(
+                  id: skin.id,
+                  selected: rack.id == skin.id,
+                  locked: !unlocked(skin.perk),
+                  onSelect: () =>
+                      c.update((s) => s.copyWith(rackSkin: skin.id)),
+                  preview: Container(
+                    width: 64,
+                    height: 26,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [skin.light, skin.dark],
+                      ),
+                      borderRadius: BorderRadius.circular(5),
+                      border: Border(
+                        bottom: BorderSide(color: skin.edge, width: 4),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ],
       ),
     );
@@ -182,6 +316,10 @@ class _NameField extends StatefulWidget {
 class _NameFieldState extends State<_NameField> {
   late final _controller = TextEditingController(text: widget.initial);
 
+  /// The typed name is offensive: it is not saved (the player stays
+  /// anonymous) until it is changed.
+  bool _blocked = false;
+
   @override
   void dispose() {
     _controller.dispose();
@@ -203,8 +341,14 @@ class _NameFieldState extends State<_NameField> {
       hintText: context.l10n.leaderboardSomeone,
       border: const OutlineInputBorder(),
       isDense: true,
+      errorText: _blocked ? context.l10n.settingPlayerNameBlocked : null,
+      errorMaxLines: 3,
     ),
-    onChanged: widget.onChanged,
+    onChanged: (v) {
+      final blocked = NameFilter.isOffensive(v);
+      if (blocked != _blocked) setState(() => _blocked = blocked);
+      widget.onChanged(blocked ? '' : v);
+    },
   );
 }
 

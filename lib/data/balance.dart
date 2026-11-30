@@ -111,25 +111,29 @@ abstract final class Balance {
   );
 
   // ---------------------------------------------------------------------
-  // Run structure: 8 floors × (small, big, boss)
+  // Run structure: 12 floors × (small, big, boss), 4 per world
   // ---------------------------------------------------------------------
-  static const int floorCount = 8;
+  static const int floorCount = 12;
 
   /// Small-trial target per floor. Big = ×1.5, Boss = ×2 (see below).
-  /// Growth is ~1.75× per floor.
+  /// Growth is ~1.48× per floor (RunBot wins ~10% of runs).
   static const List<int> floorBaseTargets = [
-    250,
-    450,
-    800,
-    1400,
-    2500,
-    4300,
-    7200,
-    12000,
+    300,
+    440,
+    650,
+    970,
+    1430,
+    2120,
+    3140,
+    4650,
+    6880,
+    10180,
+    15070,
+    22300,
   ];
   static const List<double> roundTargetMultipliers = [1.0, 1.5, 2.0];
 
-  /// Endless mode ("Sonsuz Gök"): growth per floor after floor 8.
+  /// Endless mode ("Sonsuz Gök"): growth per floor after the last floor.
   static const double endlessGrowth = 1.9;
 
   static int targetFor(int floor, int roundInFloor) {
@@ -138,6 +142,13 @@ abstract final class Balance {
         : floorBaseTargets.last * _pow(endlessGrowth, floor - floorCount);
     return (base * roundTargetMultipliers[roundInFloor]).round();
   }
+
+  // ---------------------------------------------------------------------
+  // "Kara Gök" (hard mode, paid): every target ×[hardTargetFactor] and
+  // less starting Akçe. Tuned with the RunBot (see README).
+  // ---------------------------------------------------------------------
+  static const double hardTargetFactor = 1.3;
+  static const int hardStartingMoney = 2;
 
   static double _pow(double b, int e) {
     var r = 1.0;
