@@ -139,6 +139,13 @@ abstract final class Balance {
     return (base * roundTargetMultipliers[roundInFloor]).round();
   }
 
+  // ---------------------------------------------------------------------
+  // "Kara Gök" (hard mode, paid): every target ×[hardTargetFactor] and
+  // less starting Akçe. Tuned with the RunBot (see README).
+  // ---------------------------------------------------------------------
+  static const double hardTargetFactor = 1.3;
+  static const int hardStartingMoney = 2;
+
   static double _pow(double b, int e) {
     var r = 1.0;
     for (var i = 0; i < e; i++) {

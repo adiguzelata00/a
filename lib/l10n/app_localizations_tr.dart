@@ -1162,4 +1162,115 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingPrivacyOptionsDesc =>
       'Kişiselleştirilmiş reklam iznini değiştir';
+
+  @override
+  String get menuStore => 'Mağaza';
+
+  @override
+  String get menuHardMode => 'Kara Gök (Zor)';
+
+  @override
+  String get storeTitle => 'Mağaza';
+
+  @override
+  String get storeIntro =>
+      'Tek seferlik satın almalar; aynı Google hesabıyla her telefonda geri yüklenebilir.';
+
+  @override
+  String get storeFullTitle => 'Tam Sürüm';
+
+  @override
+  String get storeFullDesc =>
+      'Reklamsız + Görünüm Paketi + Kara Gök, hepsi bir arada ve ayrı ayrı almaktan ucuz.';
+
+  @override
+  String get storeRemoveAdsTitle => 'Reklamsız';
+
+  @override
+  String get storeRemoveAdsDesc =>
+      'Boss sonrası reklamlar kalkar. Teşekkür hediyesi: Kızıl Kayın ıstaka.';
+
+  @override
+  String get storeCosmeticsTitle => 'Görünüm Paketi';
+
+  @override
+  String get storeCosmeticsDesc =>
+      'Üç taş görünümü (Fildişi, Yeşim, Göktaşı) ve iki ıstaka (Gece Göğü, Gümüş). Oyunu etkilemez.';
+
+  @override
+  String get storeHardTitle => 'Kara Gök';
+
+  @override
+  String get storeHardDesc =>
+      'Zor mod: bütün hedefler %30 daha yüksek, koşuya 2 Akçe ile başlarsın. Günlük meydan okuma etkilenmez.';
+
+  @override
+  String get storeBuy => 'Satın al';
+
+  @override
+  String get storeOwned => 'Sahipsin';
+
+  @override
+  String get storePending => 'Ödeme bekleniyor';
+
+  @override
+  String get storeRestore => 'Satın alımları geri yükle';
+
+  @override
+  String get storeUnavailable =>
+      'Mağaza şu an kullanılamıyor. Satın almalar, oyun Google Play\'den yüklendiğinde ve internet varken çalışır.';
+
+  @override
+  String get storeThanks => 'Teşekkürler! Satın alma tamamlandı.';
+
+  @override
+  String get storeFailed => 'Satın alma tamamlanamadı.';
+
+  @override
+  String get storePendingMessage => 'Ödeme bekleniyor; onaylanınca açılacak.';
+
+  @override
+  String get settingAppearance => 'Görünüm';
+
+  @override
+  String get settingTileSkin => 'Taşlar';
+
+  @override
+  String get settingRackSkin => 'Istaka';
+
+  @override
+  String get skinLockedHint => 'Kilitli görünümler Mağaza\'dan açılır.';
+
+  @override
+  String get skin_classic => 'Klasik';
+
+  @override
+  String get skin_ivory => 'Fildişi';
+
+  @override
+  String get skin_jade => 'Yeşim';
+
+  @override
+  String get skin_meteor => 'Göktaşı';
+
+  @override
+  String get skin_walnut => 'Ceviz';
+
+  @override
+  String get skin_crimson => 'Kızıl Kayın';
+
+  @override
+  String get skin_night_sky => 'Gece Göğü';
+
+  @override
+  String get skin_silver => 'Gümüş';
+
+  @override
+  String get hardBadge => 'KARA GÖK';
+
+  @override
+  String get runWonHardTitle => 'Kara Gök\'ü aştın!';
+
+  @override
+  String get profileHardWins => 'Kara Gök zaferleri';
 }

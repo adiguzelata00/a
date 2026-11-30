@@ -1162,4 +1162,116 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingPrivacyOptionsDesc =>
       'Change your personalized ads consent';
+
+  @override
+  String get menuStore => 'Store';
+
+  @override
+  String get menuHardMode => 'Black Sky (Hard)';
+
+  @override
+  String get storeTitle => 'Store';
+
+  @override
+  String get storeIntro =>
+      'One-time purchases; restore them on any phone with the same Google account.';
+
+  @override
+  String get storeFullTitle => 'Full Version';
+
+  @override
+  String get storeFullDesc =>
+      'No Ads + Looks Pack + Black Sky, all together and cheaper than buying them one by one.';
+
+  @override
+  String get storeRemoveAdsTitle => 'No Ads';
+
+  @override
+  String get storeRemoveAdsDesc =>
+      'No more ads after bosses. Thank-you gift: the Crimson Beech rack.';
+
+  @override
+  String get storeCosmeticsTitle => 'Looks Pack';
+
+  @override
+  String get storeCosmeticsDesc =>
+      'Three tile looks (Ivory, Jade, Meteor) and two racks (Night Sky, Silver). They don\'t change the game.';
+
+  @override
+  String get storeHardTitle => 'Black Sky';
+
+  @override
+  String get storeHardDesc =>
+      'Hard mode: every target is 30% higher and you start with 2 Akçe. The daily challenge is not affected.';
+
+  @override
+  String get storeBuy => 'Buy';
+
+  @override
+  String get storeOwned => 'Owned';
+
+  @override
+  String get storePending => 'Payment pending';
+
+  @override
+  String get storeRestore => 'Restore purchases';
+
+  @override
+  String get storeUnavailable =>
+      'The store is not available right now. Purchases work when the game is installed from Google Play and online.';
+
+  @override
+  String get storeThanks => 'Thank you! Purchase complete.';
+
+  @override
+  String get storeFailed => 'The purchase could not be completed.';
+
+  @override
+  String get storePendingMessage =>
+      'Payment pending; it unlocks once approved.';
+
+  @override
+  String get settingAppearance => 'Looks';
+
+  @override
+  String get settingTileSkin => 'Tiles';
+
+  @override
+  String get settingRackSkin => 'Rack';
+
+  @override
+  String get skinLockedHint => 'Locked looks are unlocked in the Store.';
+
+  @override
+  String get skin_classic => 'Classic';
+
+  @override
+  String get skin_ivory => 'Ivory';
+
+  @override
+  String get skin_jade => 'Jade';
+
+  @override
+  String get skin_meteor => 'Meteor';
+
+  @override
+  String get skin_walnut => 'Walnut';
+
+  @override
+  String get skin_crimson => 'Crimson Beech';
+
+  @override
+  String get skin_night_sky => 'Night Sky';
+
+  @override
+  String get skin_silver => 'Silver';
+
+  @override
+  String get hardBadge => 'BLACK SKY';
+
+  @override
+  String get runWonHardTitle => 'You conquered the Black Sky!';
+
+  @override
+  String get profileHardWins => 'Black Sky wins';
 }

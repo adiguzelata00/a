@@ -129,10 +129,4 @@ class AdMobMonetizationService implements MonetizationService {
   // Not offered yet.
   @override
   Future<bool> showRewardedAd(String placement) async => false;
-
-  @override
-  Future<bool> purchase(String productId) async => false;
-
-  @override
-  Future<void> restorePurchases() async {}
 }

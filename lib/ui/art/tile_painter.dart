@@ -15,9 +15,15 @@ class TileLook {
     this.highlight = false,
     this.dimmed = false,
     this.colorBlind = false,
+    this.faceColor = Palette.cream,
+    this.edgeColor = Palette.creamEdge,
   });
 
   final Tile tile;
+
+  /// Plain tile face and side colors (tile skin).
+  final Color faceColor;
+  final Color edgeColor;
 
   /// Face to show (fake okey -> okey face). Null = tile's own face.
   final TileFace? face;
@@ -38,11 +44,22 @@ class TileLook {
       other.faceDown == faceDown &&
       other.highlight == highlight &&
       other.dimmed == dimmed &&
-      other.colorBlind == colorBlind;
+      other.colorBlind == colorBlind &&
+      other.faceColor == faceColor &&
+      other.edgeColor == edgeColor;
 
   @override
-  int get hashCode =>
-      Object.hash(tile, face, isWild, faceDown, highlight, dimmed, colorBlind);
+  int get hashCode => Object.hash(
+    tile,
+    face,
+    isWild,
+    faceDown,
+    highlight,
+    dimmed,
+    colorBlind,
+    faceColor,
+    edgeColor,
+  );
 }
 
 /// Bakelite-style okey tile placeholder drawn with Canvas.
@@ -71,7 +88,7 @@ class TilePainter extends CustomPainter {
     );
     canvas.drawRRect(
       RRect.fromRectAndRadius(body.shift(Offset(0, depth)), radius),
-      Paint()..color = Palette.creamEdge,
+      Paint()..color = look.edgeColor,
     );
 
     if (look.faceDown) {
@@ -300,7 +317,7 @@ class TilePainter extends CustomPainter {
   }
 
   Color _bodyColor(Enhancement e) => switch (e) {
-    Enhancement.none => Palette.cream,
+    Enhancement.none => look.faceColor,
     Enhancement.bone => Palette.bone,
     Enhancement.iron => Palette.iron,
     Enhancement.gold => Palette.goldTile,

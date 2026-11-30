@@ -7,7 +7,9 @@ import 'package:tengri_taslari/data/run_setup.dart' as setup;
 import 'package:tengri_taslari/services/audio_service.dart';
 import 'package:tengri_taslari/services/haptics_service.dart';
 import 'package:tengri_taslari/services/leaderboard/leaderboard_service.dart';
+import 'package:tengri_taslari/data/store_products.dart';
 import 'package:tengri_taslari/services/monetization_service.dart';
+import 'package:tengri_taslari/services/store/store_service.dart';
 import 'package:tengri_taslari/services/music_service.dart';
 import 'package:tengri_taslari/services/save_service.dart';
 import 'package:tengri_taslari/services/settings_service.dart';
@@ -74,7 +76,7 @@ class GameController extends Notifier<GameState> {
     profile.observe(run);
     if (run.phase == RunPhase.won && !identical(_recordedWin, run)) {
       _recordedWin = run;
-      profile.runWon();
+      profile.runWon(hard: run.hard);
     }
   }
 
@@ -94,8 +96,8 @@ class GameController extends Notifier<GameState> {
   static String randomSeedCode() =>
       generateSeedCode(SeededRng(DateTime.now().microsecondsSinceEpoch));
 
-  GameState _newRunState(String seed) => GameState(
-    normalRun: ref.read(runFactoryProvider)(seed),
+  GameState _newRunState(String seed, {bool hard = false}) => GameState(
+    normalRun: ref.read(runFactoryProvider)(seed, hard: hard),
     dailyRun: stateOrNull?.dailyRun,
     showMenu: false,
   );
@@ -120,11 +122,12 @@ class GameController extends Notifier<GameState> {
 
   // ---------------------------------------------------------------- menu
 
-  void newRun({String? seedCode}) {
+  /// Starts a new normal run ([hard]: "Kara Gök", a paid feature).
+  void newRun({String? seedCode, bool hard = false}) {
     _skipRequested = false;
     ref.read(profileProvider.notifier).runStarted();
     ref.read(musicServiceProvider).start();
-    state = _newRunState(seedCode ?? randomSeedCode());
+    state = _newRunState(seedCode ?? randomSeedCode(), hard: hard);
   }
 
   void toMenu() => state = state.copyWith(showMenu: true);
@@ -412,7 +415,8 @@ class GameController extends Notifier<GameState> {
     final run = state.run;
     if (run == null || run.phase != RunPhase.cashout || _adShowing) return;
     final ads = ref.read(monetizationServiceProvider);
-    if (run.isBossRound && ads.adsEnabled) {
+    final noAds = ref.read(perksProvider).contains(Perk.noAds);
+    if (run.isBossRound && ads.adsEnabled && !noAds) {
       _adShowing = true;
       final music = ref.read(musicServiceProvider)..stop();
       try {
@@ -462,9 +466,11 @@ class GameController extends Notifier<GameState> {
 final initialSeedCodeProvider = Provider<String?>((ref) => null);
 
 /// Creates a run for a seed code. Overridden in tests (e.g. easy targets).
-final runFactoryProvider = Provider<RunState Function(String seed)>(
-  (ref) => setup.newRun,
-);
+/// [hard] = a "Kara Gök" run.
+final runFactoryProvider =
+    Provider<RunState Function(String seed, {bool hard})>(
+      (ref) => setup.newRun,
+    );
 
 /// Loads a saved run (null = none). Overridable in tests.
 final runLoaderProvider =
@@ -472,6 +478,7 @@ final runLoaderProvider =
       (ref) =>
           (save, {required daily}) => save.loadRun(
             rules: setup.defaultRunRules,
+            hardRules: setup.hardRunRules,
             catalog: setup.defaultCatalog,
             daily: daily,
           ),

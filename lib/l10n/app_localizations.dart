@@ -2203,6 +2203,216 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kişiselleştirilmiş reklam iznini değiştir'**
   String get settingPrivacyOptionsDesc;
+
+  /// No description provided for @menuStore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mağaza'**
+  String get menuStore;
+
+  /// No description provided for @menuHardMode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kara Gök (Zor)'**
+  String get menuHardMode;
+
+  /// No description provided for @storeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mağaza'**
+  String get storeTitle;
+
+  /// No description provided for @storeIntro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek seferlik satın almalar; aynı Google hesabıyla her telefonda geri yüklenebilir.'**
+  String get storeIntro;
+
+  /// No description provided for @storeFullTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam Sürüm'**
+  String get storeFullTitle;
+
+  /// No description provided for @storeFullDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklamsız + Görünüm Paketi + Kara Gök, hepsi bir arada ve ayrı ayrı almaktan ucuz.'**
+  String get storeFullDesc;
+
+  /// No description provided for @storeRemoveAdsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reklamsız'**
+  String get storeRemoveAdsTitle;
+
+  /// No description provided for @storeRemoveAdsDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boss sonrası reklamlar kalkar. Teşekkür hediyesi: Kızıl Kayın ıstaka.'**
+  String get storeRemoveAdsDesc;
+
+  /// No description provided for @storeCosmeticsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görünüm Paketi'**
+  String get storeCosmeticsTitle;
+
+  /// No description provided for @storeCosmeticsDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üç taş görünümü (Fildişi, Yeşim, Göktaşı) ve iki ıstaka (Gece Göğü, Gümüş). Oyunu etkilemez.'**
+  String get storeCosmeticsDesc;
+
+  /// No description provided for @storeHardTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kara Gök'**
+  String get storeHardTitle;
+
+  /// No description provided for @storeHardDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zor mod: bütün hedefler %30 daha yüksek, koşuya 2 Akçe ile başlarsın. Günlük meydan okuma etkilenmez.'**
+  String get storeHardDesc;
+
+  /// No description provided for @storeBuy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın al'**
+  String get storeBuy;
+
+  /// No description provided for @storeOwned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahipsin'**
+  String get storeOwned;
+
+  /// No description provided for @storePending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeme bekleniyor'**
+  String get storePending;
+
+  /// No description provided for @storeRestore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alımları geri yükle'**
+  String get storeRestore;
+
+  /// No description provided for @storeUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mağaza şu an kullanılamıyor. Satın almalar, oyun Google Play\'den yüklendiğinde ve internet varken çalışır.'**
+  String get storeUnavailable;
+
+  /// No description provided for @storeThanks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teşekkürler! Satın alma tamamlandı.'**
+  String get storeThanks;
+
+  /// No description provided for @storeFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alma tamamlanamadı.'**
+  String get storeFailed;
+
+  /// No description provided for @storePendingMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeme bekleniyor; onaylanınca açılacak.'**
+  String get storePendingMessage;
+
+  /// No description provided for @settingAppearance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görünüm'**
+  String get settingAppearance;
+
+  /// No description provided for @settingTileSkin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taşlar'**
+  String get settingTileSkin;
+
+  /// No description provided for @settingRackSkin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Istaka'**
+  String get settingRackSkin;
+
+  /// No description provided for @skinLockedHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilitli görünümler Mağaza\'dan açılır.'**
+  String get skinLockedHint;
+
+  /// No description provided for @skin_classic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Klasik'**
+  String get skin_classic;
+
+  /// No description provided for @skin_ivory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fildişi'**
+  String get skin_ivory;
+
+  /// No description provided for @skin_jade.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeşim'**
+  String get skin_jade;
+
+  /// No description provided for @skin_meteor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Göktaşı'**
+  String get skin_meteor;
+
+  /// No description provided for @skin_walnut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ceviz'**
+  String get skin_walnut;
+
+  /// No description provided for @skin_crimson.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kızıl Kayın'**
+  String get skin_crimson;
+
+  /// No description provided for @skin_night_sky.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gece Göğü'**
+  String get skin_night_sky;
+
+  /// No description provided for @skin_silver.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gümüş'**
+  String get skin_silver;
+
+  /// No description provided for @hardBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'KARA GÖK'**
+  String get hardBadge;
+
+  /// No description provided for @runWonHardTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kara Gök\'ü aştın!'**
+  String get runWonHardTitle;
+
+  /// No description provided for @profileHardWins.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kara Gök zaferleri'**
+  String get profileHardWins;
 }
 
 class _AppLocalizationsDelegate

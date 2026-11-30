@@ -213,6 +213,27 @@ Sürüm `pubspec.yaml` içindeki `version: 0.1.0+1` satırından gelir (`+1` = v
 - iOS için henüz gerçek reklam birimi yok; iOS'ta yalnızca test reklamı ve test uygulama kimliği var.
 - Web ve masaüstü sürümlerinde reklam yoktur (`NoMonetizationService`).
 
+## Mağaza (uygulama içi satın almalar)
+
+Tek seferlik ürünler (Google Play Faturalandırma, `in_app_purchase`). Play Console'da
+**Para kazanma → Ürünler → Uygulama içi ürünler** altında bu kimliklerle oluşturulmalı;
+fiyatlar orada belirlenir:
+
+| Ürün kimliği | Ad | Açtıkları |
+|---|---|---|
+| `remove_ads` | Reklamsız | Boss sonrası reklam yok + hediye: Kızıl Kayın ıstaka |
+| `cosmetics_pack` | Görünüm Paketi | Taşlar: Fildişi, Yeşim, Göktaşı · Istaka: Gece Göğü, Gümüş |
+| `hard_mode` | Kara Gök | Zor mod: hedefler ×1,3, başlangıç 2 Akçe (bot: %13 → ~%4 zafer) |
+| `full_version` | Tam Sürüm | Hepsi |
+
+- Ürünler `lib/data/store_products.dart`, görünümler `lib/data/cosmetics.dart`, Kara Gök sayıları
+  `lib/data/balance.dart` içinde. Görünümler oyunu etkilemez; günlük meydan okuma Kara Gök'ten
+  etkilenmez, böylece sıralama herkes için eşit kalır.
+- Satın almalar cihazda saklanır (`purchases_v1`, çevrimdışı da çalışır) ve açılışta mağazadan geri
+  yüklenir; "Satın alımları geri yükle" düğmesi de vardır. Doğrulama cihazdadır (sunucu yok).
+- Satın almalar yalnızca Play'den yüklenen sürümde çalışır; GitHub'daki test APK'sında Mağaza
+  "kullanılamıyor" der.
+
 ## Kural kararları (spec'te belirsiz olanlar)
 
 - **Alaca Seri** tam 4 taştır: "hepsi farklı renk" + 4 renk ⇒ en fazla 4.

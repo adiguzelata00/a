@@ -12,6 +12,7 @@ import 'package:tengri_taslari/services/leaderboard/leaderboard_service.dart';
 import 'package:tengri_taslari/services/monetization_service.dart';
 import 'package:tengri_taslari/services/music_service.dart';
 import 'package:tengri_taslari/services/storage.dart';
+import 'package:tengri_taslari/services/store/store_service.dart';
 import 'package:tengri_taslari/ui/game/game_controller.dart';
 import 'package:tengri_taslari/ui/game/game_state.dart';
 import 'package:tengri_taslari/ui/settings/settings_providers.dart';
@@ -51,6 +52,7 @@ class Harness {
     MemoryStore? store,
     DateTime? now,
     LeaderboardService? leaderboard,
+    StoreService billing = const NoStoreService(),
   }) : now = now ?? DateTime(2026, 11, 8, 12),
        audio = PlaceholderAudioService(),
        haptics = FakeHaptics(),
@@ -77,7 +79,12 @@ class Harness {
           ),
         ),
         runFactoryProvider.overrideWithValue(
-          (s) => RunState(seedCode: s, rules: rules, catalog: defaultCatalog),
+          (s, {hard = false}) => RunState(
+            seedCode: s,
+            rules: hard ? hardRulesFrom(rules) : rules,
+            catalog: defaultCatalog,
+            hard: hard,
+          ),
         ),
         delayProvider.overrideWithValue(
           realDelays ? (d) => Future<void>.delayed(d) : (_) async {},
@@ -86,6 +93,7 @@ class Harness {
         hapticsServiceProvider.overrideWithValue(haptics),
         musicServiceProvider.overrideWithValue(music),
         monetizationServiceProvider.overrideWithValue(ads),
+        storeServiceProvider.overrideWithValue(billing),
         storageProvider.overrideWithValue(this.store),
       ],
     );

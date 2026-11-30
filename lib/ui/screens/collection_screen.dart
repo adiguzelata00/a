@@ -42,6 +42,8 @@ class CollectionScreen extends ConsumerWidget {
                 children: [
                   _Record(l10n.profileRuns, '${profile.runsStarted}'),
                   _Record(l10n.profileWins, '${profile.runsWon}'),
+                  if (profile.hardWins > 0)
+                    _Record(l10n.profileHardWins, '${profile.hardWins}'),
                   _Record(l10n.profileBestHand, '${profile.bestHand}'),
                   _Record(l10n.profileHighestFloor, '${profile.highestFloor}'),
                 ],

@@ -8,6 +8,7 @@ class Profile {
     Set<String>? seenBosses,
     this.runsStarted = 0,
     this.runsWon = 0,
+    this.hardWins = 0,
     this.bestHand = 0,
     this.highestFloor = 0,
     Map<String, DailyResult>? dailyResults,
@@ -42,6 +43,9 @@ class Profile {
   final Set<String> seenBosses;
   int runsStarted;
   int runsWon;
+
+  /// Wins of "Kara Gök" (hard mode) runs.
+  int hardWins;
   int bestHand;
   int highestFloor;
 
@@ -71,6 +75,7 @@ class Profile {
     'bosses': seenBosses.toList()..sort(),
     'started': runsStarted,
     'won': runsWon,
+    'hardWon': hardWins,
     'best': bestHand,
     'floor': highestFloor,
     'daily': {for (final e in dailyResults.entries) e.key: e.value.toJson()},
@@ -85,6 +90,7 @@ class Profile {
     },
     runsStarted: j['started'] as int? ?? 0,
     runsWon: j['won'] as int? ?? 0,
+    hardWins: j['hardWon'] as int? ?? 0,
     bestHand: j['best'] as int? ?? 0,
     highestFloor: j['floor'] as int? ?? 0,
     dailyResults: {

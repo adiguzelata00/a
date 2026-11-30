@@ -97,11 +97,16 @@ class RunStats {
 /// Pure Dart and deterministic: every random decision uses a fork of the
 /// run seed labelled by where it happens (floor, round, shop visit ...).
 class RunState {
-  RunState({required this.seedCode, required this.rules, required this.catalog})
-    : _rng = SeededRng.fromCode(seedCode),
-      deck = RunDeck.standard(),
-      levels = HandLevels(rules.handStats),
-      money = rules.startingMoney {
+  /// [hard]: a "Kara Gök" run; [rules] are then the hard rules.
+  RunState({
+    required this.seedCode,
+    required this.rules,
+    required this.catalog,
+    this.hard = false,
+  }) : _rng = SeededRng.fromCode(seedCode),
+       deck = RunDeck.standard(),
+       levels = HandLevels(rules.handStats),
+       money = rules.startingMoney {
     _startFloor();
   }
 
@@ -110,16 +115,25 @@ class RunState {
   /// RULE DECISION: runs are saved between rounds only. A run closed in the
   /// middle of a round resumes at the start of that round (same seed, so the
   /// same tiles are drawn).
+  ///
+  /// [hardRules] are used for a saved "Kara Gök" run.
   factory RunState.fromJson(
     Map<String, dynamic> json, {
     required RunRules rules,
     required RunCatalog catalog,
+    RunRules? hardRules,
   }) {
     if (json['v'] != saveVersion) {
       throw FormatException('Unsupported save version ${json['v']}');
     }
+    final hard = json['hard'] == true;
+    if (hard && hardRules == null) {
+      throw const FormatException('Hard run without hard rules');
+    }
+    rules = hard ? hardRules! : rules;
     final r = RunState._restored(
       seedCode: json['seed'] as String,
+      hard: hard,
       rules: rules,
       catalog: catalog,
       deck: RunDeck.fromJson(_map(json['deck'])),
@@ -132,6 +146,7 @@ class RunState {
 
   RunState._restored({
     required this.seedCode,
+    required this.hard,
     required this.rules,
     required this.catalog,
     required this.deck,
@@ -143,6 +158,9 @@ class RunState {
   static const int saveVersion = 1;
 
   final String seedCode;
+
+  /// "Kara Gök" (hard mode, a paid feature): higher targets, less money.
+  final bool hard;
 
   /// Date (yyyy-MM-dd) of the daily challenge this run belongs to, or null
   /// for a normal run.
@@ -906,6 +924,7 @@ class RunState {
       'usedBosses': _usedBosses.toList(),
       'counter': _counter,
       'daily': dailyDate,
+      if (hard) 'hard': true,
     };
   }
 

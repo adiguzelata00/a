@@ -27,6 +27,7 @@ class SaveService {
   RunState? loadRun({
     required RunRules rules,
     required RunCatalog catalog,
+    RunRules? hardRules,
     bool daily = false,
   }) {
     final key = _key(daily);
@@ -38,6 +39,7 @@ class SaveService {
         jsonDecode(raw) as Map<String, dynamic>,
         rules: rules,
         catalog: catalog,
+        hardRules: hardRules,
       );
     } catch (e) {
       // A broken or outdated save must never block the game.
