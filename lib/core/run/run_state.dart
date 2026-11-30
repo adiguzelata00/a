@@ -224,7 +224,8 @@ class RunState {
   int targetOf(int slot) => rules.targetFor(floor, slot);
 
   /// World of the current floor: 0 Yeraltı (1-2), 1 Yeryüzü (3-5), 2 Gökyüzü.
-  int get world => floor <= 2 ? 0 : (floor <= 5 ? 1 : 2);
+  /// 0 underworld, 1 middle world, 2 sky: a third of the floors each.
+  int get world => ((floor - 1) * 3 ~/ rules.floorCount).clamp(0, 2);
 
   RoundConfig get roundConfig => RoundConfig(
     handSize:

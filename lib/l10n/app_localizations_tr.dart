@@ -945,67 +945,72 @@ class AppLocalizationsTr extends AppLocalizations {
   String get howToTitle => 'Nasıl Oynanır';
 
   @override
-  String get howToGoalTitle => 'Amaç';
+  String get howToGoalTitle => 'Oyunun özü';
 
   @override
-  String get howToGoalBody =>
-      'Her turda istakadaki okey taşlarıyla per açıp hedef puana ulaş. 4 El hakkın var; hedefe ulaşamazsan koşu biter. Yeraltından Gök\'e 8 Kat\'ı geçersen Tengri\'ye ulaşırsın.';
+  String howToGoalBody(int floors) {
+    return 'Gök Taşları, okey taşlarıyla oynanan bir koşu oyunudur. Her koşu sıfırdan başlar: Yeraltı\'ndan Orta Dünya\'ya, oradan Gök\'e uzanan $floors Kat\'ı sırayla geçmeye çalışırsın.\n\nHer Kat\'ta üç tur vardır ve her turda bir hedef puana ulaşman gerekir. Turlar arasında kazandığın Akçe ile Pazar\'dan güç toplarsın. Bir turda hedefe ulaşamazsan koşu biter ve yeniden başlarsın; son Kat\'ın Boss\'unu yenersen Tengri\'ye ulaşırsın.';
+  }
 
   @override
-  String get howToTurnTitle => 'Bir tur nasıl geçer';
+  String get howToTurnTitle => 'Bir tur adım adım';
 
   @override
-  String get howToTurnBody =>
-      '• Taşlara dokunarak 1–6 taş seç; ortada el türünü ve puanını görürsün.\n• Oyna: seçili taşlar puan verir, yerlerine yeni taşlar gelir.\n• Değiştir: seçili taşları atıp yenilerini çekersin (turda 3 hak).\n• Taşları sürükleyerek diz ya da Sayı / Renk ile otomatik diz.';
+  String howToTurnBody(int handSize, int maxTiles, int hands, int discards) {
+    return '1. Tur başında istakana $handSize taş gelir ve bir Gösterge taşı açılır.\n2. Taşlara dokunarak en fazla $maxTiles taş seç. Ortada hangi el türünü oluşturduğunu ve kaç puan getireceğini görürsün.\n3. Oyna\'ya bas: el sayılır ve skoruna eklenir, oynanan taşların yerine torbadan yenileri gelir. Turda $hands El hakkın var.\n4. İşine yaramayan taşları seçip Değiştir\'e basarsan onları atıp yenilerini çekersin. Turda $discards Değiştir hakkın var; Değiştir puan getirmez ama El hakkı da harcamaz.\n5. Skorun hedefe ulaştığı an tur kazanılır. El hakların biter ve hedefe ulaşamamışsan koşu biter.\n\nTaşları sürükleyerek istakada yerlerini değiştirebilir, Sayı ya da Renk düğmesiyle otomatik dizebilirsin.';
+  }
 
   @override
   String get howToOkeyTitle => 'Gösterge ve Okey';
 
   @override
   String get howToOkeyBody =>
-      'Turun başında bir Gösterge taşı açılır. Onun bir üstü (aynı renk; 13\'ten sonra 1) o turun Okey\'idir; istakada yıldızlı, altın kenarlı görünür. Okey joker\'dir: bir per içinde istediğin taşın yerine geçer ve en iyi değeri kendisi seçer. Göktürk harfli Sahte Okey ise okeyin değerini taşıyan normal bir taştır.';
+      'Turun başında bir Gösterge taşı açılır. Göstergeyle aynı renkte, bir büyük sayılı taş (13\'ten sonra 1) o turun Okey\'idir: gösterge mavi 7 ise Okey mavi 8\'dir.\n\nOkey istakada yıldızlı ve altın kenarlı görünür ve joker gibi çalışır: bir per\'de eksik olan herhangi bir taşın yerine geçer, oyun en yüksek puanı veren değeri kendisi seçer.\n\nÜzerinde Göktürk harfi olan Sahte Okey joker değildir; o turun Okey\'inin rengini ve sayısını taşıyan normal bir taştır.';
 
   @override
   String get howToScoreTitle => 'Puanlama';
 
   @override
   String get howToScoreBody =>
-      'Skor = Puan × Çarpan.\nPuan = el türünün taban puanı + per\'deki taşların sayıları (1 sayılı taş 15 sayılır). Per\'e girmeyen taşlar oynanır ama puan vermez. Kut\'lar, taş geliştirmeleri ve tamgalar Puan ve Çarpan\'ı artırır.';
+      'Her elin skoru: Puan × Çarpan.\n• Puan = el türünün taban puanı + per\'e giren taşların sayıları (1 sayılı taş 15 sayılır).\n• Çarpan = el türünün taban çarpanı.\nSeçtiğin ama per\'e girmeyen taşlar da oynanır, ama puan vermez.\n\nSonra Kut\'lar, taş geliştirmeleri ve tamgalar sırayla devreye girer: +Puan ve +Çarpan ekler, ×Çarpan ise o ana kadarki Çarpan\'ı katlar. Bu yüzden önce + sonra × gelmesi genelde daha çok puan getirir.';
 
   @override
   String get howToHandsTitle => 'El türleri';
 
   @override
-  String get howToHandsBody =>
-      'Seri: aynı renk, ardışık sayılar (12-13-1 olur, 13-1-2 olmaz). Grup: aynı sayı, farklı renkler. Değerler başlangıç seviyesindedir; Destan\'lar bir el türünü güçlendirir.';
+  String howToHandsBody(int maxTiles) {
+    return 'Seri: aynı renk, ardışık sayılar (12-13-1 olur, 13-1-2 olmaz). Grup: aynı sayı, farklı renkler. Bir elde en fazla $maxTiles taş oynanır; oyun seçtiğin taşlardan en değerli eli kendisi bulur. Aşağıdaki değerler başlangıç seviyesidir; Destan\'lar bir el türünü güçlendirir.';
+  }
 
   @override
   String get howToKutTitle => 'Kut\'lar';
 
   @override
-  String get howToKutBody =>
-      'Kut\'lar pasif mitolojik güçlerdir (en fazla 5). Her elde soldan sağa tetiklenirler; kartları sürükleyerek sıralarını değiştir. Önce +Çarpan, sonra ×Çarpan veren bir sıra genelde daha çok puan getirir. Karta dokunursan ne yaptığını görürsün.';
+  String howToKutBody(int kutSlots) {
+    return 'Kut\'lar pasif mitolojik güçlerdir; aynı anda en fazla $kutSlots Kut taşıyabilirsin. Her elde soldan sağa tetiklenirler; kartları sürükleyerek sıralarını değiştirebilirsin. Önce +Çarpan, sonra ×Çarpan veren bir sıra genelde daha çok puan getirir. Yer açmak için istemediğin Kut\'u Pazar\'da satabilirsin.';
+  }
 
   @override
   String get howToShopTitle => 'Akçe, Pazar ve eşyalar';
 
   @override
-  String get howToShopBody =>
-      'Turu kazanınca Akçe alırsın: tur ödülü, kalan her El için +1 ve faiz (elindeki her 5 Akçe için +1, en fazla 5). Pazar\'da Kut, Destan, Tılsım, Kese ve Kupon alırsın. Destan bir el türünün seviyesini artırır; Tılsım istakada seçtiğin taşları değiştirir (Demir, Altın, renk, kopya...). Kupon kalıcı bir geliştirmedir.';
+  String howToShopBody(int interestPer, int interestCap) {
+    return 'Turu kazanınca Bozdurma ekranında Akçe toplarsın: tur ödülü + kalan her El için +1 + faiz (elindeki her $interestPer Akçe için +1, en fazla $interestCap).\n\nSonra Pazar açılır:\n• Kut: kalıcı pasif güç.\n• Destan: bir el türünün seviyesini artırır (daha yüksek taban Puan ve Çarpan).\n• Tılsım: istakada seçtiğin taşları değiştirir veya geliştirir.\n• Kese: açınca birkaç seçenekten birini alırsın (Kut, Destan, Tılsım ya da taş).\n• Kupon: her Kat\'ta bir tane çıkar; kalıcı bir geliştirmedir (ör. her turda +1 El).\nYenile ile Pazar\'daki eşyaları değiştirebilirsin; her yenileme biraz daha pahalıdır.';
+  }
 
   @override
-  String get howToBossTitle => 'Katlar ve Boss\'lar';
+  String get howToBossTitle => 'Katlar, sınavlar ve Boss\'lar';
 
   @override
   String get howToBossBody =>
-      'Her Kat\'ta üç tur vardır: Küçük Sınav, Büyük Sınav ve Boss. Küçük ve Büyük Sınav atlanabilir; atlarsan küçük bir ödül alırsın. Boss atlanamaz ve bir kısıtlama getirir (ör. Kara Kuş\'ta okey joker değildir).';
+      'Her Kat\'ta üç tur vardır: Küçük Sınav, Büyük Sınav ve Boss. Hedefler Kat\'tan Kat\'a büyür; Büyük Sınav\'ın hedefi Küçük\'ün 1,5 katı, Boss\'unki 2 katıdır.\n\nKüçük ve Büyük Sınav\'ı atlayabilirsin: o turun Akçe\'sini ve Pazar\'ını kaçırırsın ama turun etiketindeki ödülü (Akçe ya da bedava Kese) alırsın. Boss atlanamaz ve turu zorlaştıran bir kural getirir (ör. Kara Kuş\'ta Okey joker olmaz). Boss\'u ve kuralını tur seçim ekranında önceden görürsün.';
 
   @override
   String get howToTipsTitle => 'İpuçları';
 
   @override
   String get howToTipsBody =>
-      '• Seri ve grup başlangıçlarını bir arada tut, tek kalan taşları Değiştir ile at.\n• Gök Per (Grup-3 + Seri-3) ve uzun seriler çok puan verir.\n• Hedefe az El ile ulaşırsan kalan El\'ler Akçe olur.\n• Akçe biriktirmek faiz getirir; her şeyi hemen harcama.';
+      '• Seri ve grup başlangıçlarını bir arada tut, tek kalan taşları Değiştir ile at.\n• Gök Per (Grup-3 + Seri-3) ve uzun seriler çok puan verir.\n• Hedefe az El ile ulaşırsan kalan El\'ler Akçe olur.\n• Akçe biriktirmek faiz getirir; her şeyi hemen harcama.\n• Sık oynadığın el türünü Destan\'larla güçlendir; Kut\'larını da o ele göre seç.\n• Boss\'un kuralını tur seçim ekranında oku ve Pazar\'da ona göre hazırlan.';
 
   @override
   String get howToHelpTooltip => 'Nasıl oynanır?';
@@ -1273,4 +1278,50 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get profileHardWins => 'Kara Gök zaferleri';
+
+  @override
+  String get settingPlayerNameBlocked =>
+      'Bu ad uygunsuz kelime içeriyor; sıralamada \"Bir oyuncu\" olarak görüneceksin. Başka bir ad dene.';
+
+  @override
+  String get howToScreenTitle => 'Masada ne görürsün?';
+
+  @override
+  String howToScreenBody(int handSize) {
+    return '• Üstte: Kat ve tur adı, turun hedefi, şu ana kadarki skorun, kalan El ve Değiştir hakların, Akçe\'n.\n• Ortada: Gösterge taşı ve Okey, seçtiğin taşların el türü ve puan önizlemesi. Oynadığın el burada adım adım sayılır.\n• Kut sırası: sahip olduğun Kut kartları.\n• İstaka: elindeki $handSize taş.\n• Altta: Değiştir, Sayı / Renk ile dizme ve Oyna düğmeleri.';
+  }
+
+  @override
+  String howToScoreExample(int chips, int points, int mult, int total) {
+    return 'Örnek: kırmızı 5-6-7 bir Seri-3\'tür. Puan = $chips + (5 + 6 + 7) = $points, Çarpan = $mult, skor = $points × $mult = $total.';
+  }
+
+  @override
+  String get howToTilesTitle => 'Taş geliştirmeleri ve tamgalar';
+
+  @override
+  String get howToTilesBody =>
+      'Tılsımlar istakada seçtiğin taşları kalıcı olarak değiştirir; taş koşu boyunca destende öyle kalır.\n• Kemik: +30 Puan.\n• Demir: oynanmadan istakada tutulunca ×1.5 Çarpan.\n• Altın: tur sonunda istakadaysa +3 Akçe.\n• Kristal: ×2 Çarpan, ama 1/4 ihtimalle kırılır.\n• Gök Taşı: her renk yerine sayılır.\n\nTamgalar taşın köşesindeki mühürlerdir:\n• Kızıl Tamga: taş iki kez tetiklenir.\n• Altın Tamga: sayılınca +3 Akçe.\n• Gök Tamga: tur sonunda bir Destan yaratır.\n• Mor Tamga: Değiştir ile atılınca bir Tılsım yaratır.\n\nBir taşa ya da karta dokunursan ne yaptığını görürsün.';
+
+  @override
+  String get howToEndTitle => 'Koşu sonu, kayıt ve Sonsuz Gök';
+
+  @override
+  String get howToEndBody =>
+      'El hakların biter ve hedefe ulaşamazsan koşu biter; istatistiklerini görür, yeni bir koşu başlatırsın. Açtığın Kut\'lar ve rekorların Koleksiyon\'da kalır.\n\nSon Kat\'ı geçersen Sonsuz Gök\'te devam edip ne kadar yükselebileceğini deneyebilirsin.\n\nOyun turlar arasında otomatik kaydedilir; bir turun ortasında çıkarsan o turun başından devam edersin.';
+
+  @override
+  String get howToDailyTitle => 'Günlük Meydan Okuma';
+
+  @override
+  String get howToDailyBody =>
+      'Her gün herkes aynı taşlarla, aynı başlangıç Kut\'u ve günün lütfuyla oynar. Günde tek deneme hakkın var. Ulaştığın Kat ve toplam skorun günün sıralamasına yazılır; sıralamada görünecek adını Ayarlar\'dan belirleyebilirsin. Günlük koşu normal koşunu silmez.';
+
+  @override
+  String get howToHardTitle => 'Kara Gök (Zor mod)';
+
+  @override
+  String howToHardBody(int percent, int money) {
+    return 'Mağaza\'dan açılan zor mod: bütün hedefler %$percent daha yüksektir ve koşuya $money Akçe ile başlarsın. Kara Gök zaferlerin Koleksiyon\'da ayrıca sayılır. Günlük meydan okuma bundan etkilenmez.';
+  }
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tengri_taslari/core/core.dart';
 import 'package:tengri_taslari/services/leaderboard/firebase_leaderboard.dart';
 import 'package:tengri_taslari/data/cosmetics.dart';
+import 'package:tengri_taslari/data/name_filter.dart';
 import 'package:tengri_taslari/data/store_products.dart';
 import 'package:tengri_taslari/services/monetization_service.dart';
 import 'package:tengri_taslari/services/store/store_service.dart';
@@ -315,6 +316,10 @@ class _NameField extends StatefulWidget {
 class _NameFieldState extends State<_NameField> {
   late final _controller = TextEditingController(text: widget.initial);
 
+  /// The typed name is offensive: it is not saved (the player stays
+  /// anonymous) until it is changed.
+  bool _blocked = false;
+
   @override
   void dispose() {
     _controller.dispose();
@@ -336,8 +341,14 @@ class _NameFieldState extends State<_NameField> {
       hintText: context.l10n.leaderboardSomeone,
       border: const OutlineInputBorder(),
       isDense: true,
+      errorText: _blocked ? context.l10n.settingPlayerNameBlocked : null,
+      errorMaxLines: 3,
     ),
-    onChanged: widget.onChanged,
+    onChanged: (v) {
+      final blocked = NameFilter.isOffensive(v);
+      if (blocked != _blocked) setState(() => _blocked = blocked);
+      widget.onChanged(blocked ? '' : v);
+    },
   );
 }
 

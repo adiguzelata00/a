@@ -86,6 +86,8 @@ class HowToPlayScreen extends StatelessWidget {
     final l10n = context.l10n;
     final indicator = const Tile(id: -1, color: TileColor.blue, number: 7);
     final okey = OkeyInfo(indicator: indicator);
+    const round = Balance.round;
+    final run3 = Balance.hands[HandType.run3]!;
 
     return Scaffold(
       appBar: AppBar(
@@ -97,8 +99,17 @@ class HowToPlayScreen extends StatelessWidget {
         key: const Key('how-to-play'),
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          _Section(l10n.howToGoalTitle, l10n.howToGoalBody),
-          _Section(l10n.howToTurnTitle, l10n.howToTurnBody),
+          _Section(l10n.howToGoalTitle, l10n.howToGoalBody(Balance.floorCount)),
+          _Section(l10n.howToScreenTitle, l10n.howToScreenBody(round.handSize)),
+          _Section(
+            l10n.howToTurnTitle,
+            l10n.howToTurnBody(
+              round.handSize,
+              round.maxTilesPerAction,
+              round.hands,
+              round.discards,
+            ),
+          ),
           _Section(
             l10n.howToOkeyTitle,
             l10n.howToOkeyBody,
@@ -132,19 +143,43 @@ class HowToPlayScreen extends StatelessWidget {
               ],
             ),
           ),
-          _Section(l10n.howToScoreTitle, l10n.howToScoreBody),
+          _Section(
+            l10n.howToScoreTitle,
+            l10n.howToScoreBody,
+            extra: _Note(
+              l10n.howToScoreExample(
+                run3.chips,
+                run3.chips + 18,
+                run3.mult,
+                (run3.chips + 18) * run3.mult,
+              ),
+            ),
+          ),
           _Section(
             l10n.howToHandsTitle,
-            l10n.howToHandsBody,
+            l10n.howToHandsBody(round.maxTilesPerAction),
             extra: Column(
               children: [
                 for (final type in HandType.values) _HandRow(type: type),
               ],
             ),
           ),
-          _Section(l10n.howToKutTitle, l10n.howToKutBody),
-          _Section(l10n.howToShopTitle, l10n.howToShopBody),
+          _Section(l10n.howToTilesTitle, l10n.howToTilesBody),
+          _Section(l10n.howToKutTitle, l10n.howToKutBody(Balance.kutSlots)),
+          _Section(
+            l10n.howToShopTitle,
+            l10n.howToShopBody(Balance.interestPer, Balance.interestCap),
+          ),
           _Section(l10n.howToBossTitle, l10n.howToBossBody),
+          _Section(l10n.howToEndTitle, l10n.howToEndBody),
+          _Section(l10n.howToDailyTitle, l10n.howToDailyBody),
+          _Section(
+            l10n.howToHardTitle,
+            l10n.howToHardBody(
+              ((Balance.hardTargetFactor - 1) * 100).round(),
+              Balance.hardStartingMoney,
+            ),
+          ),
           _Section(l10n.howToTipsTitle, l10n.howToTipsBody),
         ],
       ),
@@ -181,6 +216,24 @@ class _Section extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A highlighted worked example.
+class _Note extends StatelessWidget {
+  const _Note(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: Palette.nightLight,
+      borderRadius: BorderRadius.circular(10),
+      border: Border(left: BorderSide(color: Palette.gold, width: 4)),
+    ),
+    child: Text(text, style: const TextStyle(fontSize: 15, height: 1.45)),
+  );
 }
 
 class _Labeled extends StatelessWidget {

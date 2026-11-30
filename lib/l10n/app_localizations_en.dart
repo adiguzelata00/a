@@ -944,67 +944,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String get howToTitle => 'How to Play';
 
   @override
-  String get howToGoalTitle => 'Goal';
+  String get howToGoalTitle => 'The idea';
 
   @override
-  String get howToGoalBody =>
-      'Each round, play melds from your rack to reach the target score. You have 4 hands; miss the target and the run is over. Clear all 8 floors from the Underworld to the Sky to reach Tengri.';
+  String howToGoalBody(int floors) {
+    return 'Sky Stones is a run-based game played with okey tiles. Every run starts from scratch: you climb $floors Floors, from the Underworld through the Middle World up to the Sky.\n\nEach Floor has three rounds and in every round you must reach a target score. Between rounds you spend the Akçe you earn in the Bazaar to grow stronger. Miss a target and the run ends; beat the boss of the last Floor and you reach Tengri.';
+  }
 
   @override
-  String get howToTurnTitle => 'How a round works';
+  String get howToTurnTitle => 'A round step by step';
 
   @override
-  String get howToTurnBody =>
-      '• Tap tiles to select 1–6; the middle shows the hand type and its score.\n• Play: the selected tiles score and new tiles are drawn.\n• Discard: throw the selected tiles away and draw new ones (3 per round).\n• Drag tiles to arrange them, or use Number / Color to sort.';
+  String howToTurnBody(int handSize, int maxTiles, int hands, int discards) {
+    return '1. At the start your rack gets $handSize tiles and an Indicator tile is shown.\n2. Tap up to $maxTiles tiles. The middle shows which hand they make and what it would score.\n3. Press Play: the hand is scored and added to your total, and the played tiles are replaced from the bag. You have $hands Hands per round.\n4. Select tiles you don\'t need and press Discard to swap them for new ones. You have $discards Discards per round; a Discard scores nothing but costs no Hand.\n5. The round is won as soon as your score reaches the target. If your Hands run out first, the run ends.\n\nDrag tiles to rearrange the rack, or sort it with the Number or Color button.';
+  }
 
   @override
   String get howToOkeyTitle => 'Indicator and Okey';
 
   @override
   String get howToOkeyBody =>
-      'At the start of a round an Indicator tile is shown. The tile one above it (same color; 1 after 13) is this round\'s Okey, shown with a star and a gold border. The Okey is wild: it can stand in for any tile in a meld and picks the best value itself. The Fake Okey (with the rune) is a normal tile carrying the Okey\'s value.';
+      'At the start of a round an Indicator tile is shown. The tile of the same color, one number higher (1 after 13), is that round\'s Okey: if the Indicator is blue 7, the Okey is blue 8.\n\nThe Okey has a star and a gold edge on your rack and works as a joker: it stands in for any missing tile of a meld, and the game picks the value that scores best.\n\nThe Fake Okey, marked with an Old Turkic letter, is not a joker: it is a normal tile with the color and number of the round\'s Okey.';
 
   @override
   String get howToScoreTitle => 'Scoring';
 
   @override
   String get howToScoreBody =>
-      'Score = Chips × Mult.\nChips = the hand\'s base chips + the numbers of the tiles in the meld (a 1 counts as 15). Tiles outside the meld are played but score nothing. Kuts, tile enhancements and seals raise Chips and Mult.';
+      'Each hand scores Chips × Mult.\n• Chips = the hand type\'s base chips + the numbers of the tiles in the meld (a 1 counts as 15).\n• Mult = the hand type\'s base mult.\nSelected tiles that are not part of the meld are played too, but score nothing.\n\nThen Kuts, tile enhancements and seals trigger in order: +Chips and +Mult add, ×Mult multiplies the Mult so far. That is why + effects before × effects usually score more.';
 
   @override
   String get howToHandsTitle => 'Hand types';
 
   @override
-  String get howToHandsBody =>
-      'Run: same color, consecutive numbers (12-13-1 is fine, 13-1-2 is not). Group: same number, different colors. Values are at level 1; Destans level a hand type up.';
+  String howToHandsBody(int maxTiles) {
+    return 'Run: same color, consecutive numbers (12-13-1 works, 13-1-2 does not). Group: same number, different colors. At most $maxTiles tiles are played per hand; the game finds the best hand in your selection. The values below are level 1; Epics (Destan) level a hand type up.';
+  }
 
   @override
   String get howToKutTitle => 'Kuts';
 
   @override
-  String get howToKutBody =>
-      'Kuts are passive mythic powers (up to 5). They trigger left to right every hand; drag cards to change their order. +Mult before ×Mult usually scores more. Tap a card to see what it does.';
+  String howToKutBody(int kutSlots) {
+    return 'Kuts are passive mythic powers; you can hold up to $kutSlots. They trigger left to right on every hand; drag the cards to reorder them. +Mult before ×Mult usually scores more. Sell a Kut you don\'t want in the Bazaar to free a slot.';
+  }
 
   @override
   String get howToShopTitle => 'Akçe, Bazaar and items';
 
   @override
-  String get howToShopBody =>
-      'Winning a round pays Akçe: the round reward, +1 per hand left and interest (+1 per 5 Akçe held, up to 5). In the Bazaar you buy Kuts, Destans, Tılsıms, Packs and Vouchers. A Destan levels a hand type up; a Tılsım changes the tiles you select in your rack (Iron, Gold, color, copy...). A Voucher is a permanent upgrade.';
+  String howToShopBody(int interestPer, int interestCap) {
+    return 'After a won round you collect Akçe at the Cashout: the round reward + 1 for every Hand left + interest (1 for every $interestPer Akçe you hold, up to $interestCap).\n\nThen the Bazaar opens:\n• Kut: a permanent passive power.\n• Epic (Destan): levels up a hand type (higher base Chips and Mult).\n• Talisman: changes or enhances the tiles you select on the rack.\n• Pack: open it and pick one of a few options (Kut, Epic, Talisman or tile).\n• Voucher: one per Floor; a permanent upgrade (e.g. +1 Hand every round).\nReroll changes the Bazaar\'s items; each reroll costs a little more.';
+  }
 
   @override
-  String get howToBossTitle => 'Floors and bosses';
+  String get howToBossTitle => 'Floors, trials and bosses';
 
   @override
   String get howToBossBody =>
-      'Each floor has three rounds: Small Trial, Big Trial and a Boss. You may skip the Small and Big Trial for a small reward. The Boss can\'t be skipped and adds a restriction (e.g. Kara Kuş: the okey is not wild).';
+      'Each Floor has three rounds: Small Trial, Big Trial and Boss. Targets grow Floor by Floor; the Big Trial\'s target is 1.5×, the Boss\'s 2× the Small one.\n\nYou may skip the Small and Big Trial: you miss that round\'s Akçe and Bazaar, but get the reward on its tag (Akçe or a free Pack). Bosses can\'t be skipped and add a rule that makes the round harder (e.g. with Kara Kuş the Okey is no joker). You see the boss and its rule on the round select screen.';
 
   @override
   String get howToTipsTitle => 'Tips';
 
   @override
   String get howToTipsBody =>
-      '• Keep run and group starts together; discard lonely tiles.\n• Sky Meld (Group-3 + Run-3) and long runs score a lot.\n• Reaching the target with hands left pays extra Akçe.\n• Saving Akçe earns interest; don\'t spend everything at once.';
+      '• Keep the starts of runs and groups together; discard lone tiles.\n• Sky Melds (Group of 3 + Run of 3) and long runs score a lot.\n• Reach the target with fewer Hands: leftover Hands become Akçe.\n• Saving Akçe earns interest; don\'t spend everything at once.\n• Level up the hand type you play most with Epics and pick Kuts that suit it.\n• Read the boss rule on the round select screen and prepare in the Bazaar.';
 
   @override
   String get howToHelpTooltip => 'How to play?';
@@ -1274,4 +1279,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileHardWins => 'Black Sky wins';
+
+  @override
+  String get settingPlayerNameBlocked =>
+      'This name contains an inappropriate word; you will show as \"A player\". Try another name.';
+
+  @override
+  String get howToScreenTitle => 'What is on the table?';
+
+  @override
+  String howToScreenBody(int handSize) {
+    return '• Top: Floor and round, the round\'s target, your score so far, Hands and Discards left, your Akçe.\n• Middle: the Indicator and the Okey, the hand type and score preview of the tiles you selected. A played hand is counted here step by step.\n• Kut row: your Kut cards.\n• Rack: your $handSize tiles.\n• Bottom: Discard, sort by Number / Color, and Play.';
+  }
+
+  @override
+  String howToScoreExample(int chips, int points, int mult, int total) {
+    return 'Example: red 5-6-7 is a Run of 3. Chips = $chips + (5 + 6 + 7) = $points, Mult = $mult, score = $points × $mult = $total.';
+  }
+
+  @override
+  String get howToTilesTitle => 'Tile enhancements and seals';
+
+  @override
+  String get howToTilesBody =>
+      'Talismans permanently change the tiles you select on the rack; the tile stays that way in your deck for the run.\n• Bone: +30 Chips.\n• Iron: ×1.5 Mult while held in the rack.\n• Gold: +3 Akçe if in the rack at round end.\n• Crystal: ×2 Mult, but breaks with a 1 in 4 chance.\n• Sky Stone: counts as any color.\n\nSeals are the stamps in a tile\'s corner:\n• Crimson Seal: the tile triggers twice.\n• Gold Seal: +3 Akçe when scored.\n• Sky Seal: creates an Epic at round end.\n• Purple Seal: creates a Talisman when discarded.\n\nTap a tile or card to see what it does.';
+
+  @override
+  String get howToEndTitle => 'Run end, saving and Endless Sky';
+
+  @override
+  String get howToEndBody =>
+      'If your Hands run out before the target, the run ends; you see your stats and start a new run. Unlocked Kuts and records stay in the Collection.\n\nClear the last Floor and you may go on in the Endless Sky to see how high you can climb.\n\nThe game saves automatically between rounds; leave in the middle of a round and you continue from that round\'s start.';
+
+  @override
+  String get howToDailyTitle => 'Daily Challenge';
+
+  @override
+  String get howToDailyBody =>
+      'Every day everyone plays the same tiles with the same starting Kut and blessing of the day. You get one attempt per day. Your Floor and total score go on the day\'s leaderboard; set the name shown there in Settings. The daily run never replaces your normal run.';
+
+  @override
+  String get howToHardTitle => 'Black Sky (hard mode)';
+
+  @override
+  String howToHardBody(int percent, int money) {
+    return 'A hard mode unlocked in the Store: every target is $percent% higher and you start with $money Akçe. Black Sky wins are counted separately in the Collection. The Daily Challenge is not affected.';
+  }
 }

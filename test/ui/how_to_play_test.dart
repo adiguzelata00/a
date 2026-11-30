@@ -49,9 +49,14 @@ void main() {
     await tester.tap(find.byKey(const Key('menu-how-to')));
     await frames(tester);
     expect(find.byKey(const Key('how-to-play')), findsOneWidget);
-    expect(find.text('Gösterge ve Okey'), findsOneWidget);
+    expect(find.text('Oyunun özü'), findsOneWidget);
+    expect(find.textContaining('12 Kat'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Gösterge ve Okey'), 300);
+    // The worked example uses the real hand values.
+    await tester.scrollUntilVisible(find.textContaining('Örnek: kırmızı'), 300);
     await tester.scrollUntilVisible(find.text('Gök Per'), 300);
     expect(find.text('Gök Per'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Kara Gök (Zor mod)'), 300);
     expect(tester.takeException(), isNull);
   });
 
